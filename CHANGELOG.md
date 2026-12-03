@@ -1,5 +1,6 @@
-### [Unreleased]: 2026-11-12
+### [Unreleased]: 2026-12-03
 
+* Fix localization lookups that returned empty strings: the Finnish no-results search heading and the server-rendered submenu toggle `aria-label`
 * Replace the newtheme README boilerplate with a template that stays true, Ref: DEV-1750
 * Add `bin/readme.sh` to rewrite a project README from its code with Claude Code, Ref: DEV-1750
 * Stop copying air-light CLAUDE.md into new projects, Ref: DEV-1750
