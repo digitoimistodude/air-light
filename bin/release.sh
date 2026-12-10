@@ -4,6 +4,7 @@
 #   bin/release.sh zip                                  Build build/air-light.zip
 #   bin/release.sh package                              Build build/air-light.zip and run Theme Check
 #   bin/release.sh patch|minor|major "Subject, Ref: X"  Bump, check, package, commit, tag, push, GitHub release
+#                                                       Add --yes to skip the confirmation before publishing
 #
 # WP_ROOT points to the WordPress install that has Theme Check active (default: three levels up).
 set -euo pipefail
@@ -15,6 +16,7 @@ ZIP="$BUILD_DIR/air-light.zip"
 TODAY=$(date +%Y-%m-%d)
 MODE=${1:-}
 SUBJECT=${2:-}
+CONFIRM=${3:-}
 
 cd "$THEME_DIR"
 
@@ -127,13 +129,14 @@ case "$MODE" in
     build_package
     theme_check
     git --no-pager diff --stat
-    read -r -p "Publish $version to GitHub? [y/N] " answer
+    answer=y
+    [ "$CONFIRM" = --yes ] || read -r -p "Publish $version to GitHub? [y/N] " answer
     [ "$answer" = y ] || fail "Stopped before publishing, changes are left in the working tree"
     publish "$version"
     printf '\nUpload %s at https://wordpress.org/themes/upload/\n' "$ZIP"
     ;;
   *)
-    sed -n '2,8p' "$0"
+    sed -n '2,9p' "$0"
     exit 1
     ;;
 esac
