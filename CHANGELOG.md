@@ -1,6 +1,8 @@
 ### [Unreleased]: 2026-12-10
 
 * Replace move and pack scripts with `bin/release.sh`, Ref: DEV-3375
+* Run Theme Check on the package in CI, Ref: DEV-3376
+* Add `/release` Claude Code skill and `bin/README.md`, Ref: DEV-3377
 * Hide every embed variation to pass Theme Check
 * Update dependencies from 22 Dependabot PRs, Ref: DEV-3374
 * Fix empty Finnish search heading and submenu aria-label

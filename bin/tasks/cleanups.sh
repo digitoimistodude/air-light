@@ -11,6 +11,8 @@ rm -f ${PROJECT_THEME_PATH}/readme.txt
 rm -f ${PROJECT_THEME_PATH}/languages/*
 rm ${PROJECT_THEME_PATH}/README.md
 rm -f ${PROJECT_THEME_PATH}/CLAUDE.md
+rm -rf ${PROJECT_THEME_PATH}/.wporg ${PROJECT_THEME_PATH}/.claude/skills/release
+rm -f ${PROJECT_THEME_PATH}/.distignore ${PROJECT_THEME_PATH}/.github/workflows/theme-check.yml
 rm ${PROJECT_THEME_PATH}/LICENSE.md
 
 # Clean up air-light CHANGELOGs from theme and project root

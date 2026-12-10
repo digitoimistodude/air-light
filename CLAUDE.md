@@ -75,7 +75,7 @@ Implications:
 - Every change to master is also a CHANGELOG.md change. Add an entry under `### [Unreleased]: YYYY-MM-DD` at the top of the file in the SAME commit as the code change.
 - Update the date on the `[Unreleased]` heading whenever you add a new entry, so it reflects the latest activity (not the date the heading was first created).
 - Do not bump `AIR_LIGHT_VERSION`, `style.css`, `package.json`, or `readme.txt` for unreleased work. Those move only during the release flow below.
-- When a release ships, the `[Unreleased]` heading is converted to `X.Y.Z: YYYY-MM-DD` and a new empty `[Unreleased]` heading is added on top for the next cycle.
+- When a release ships, `bin/release.sh` converts the `[Unreleased]` heading to `X.Y.Z: YYYY-MM-DD`.
 
 ### When to release
 
@@ -89,49 +89,11 @@ Do not auto-release. Always confirm with the user before starting the flow. If `
 
 ### Release flow
 
-Run the agent steps autonomously. Pause only on the manual steps (marked below) and wait for the user to confirm before continuing.
+Run `/release` (`.claude/skills/release/SKILL.md`). It runs `bin/release.sh`, which bumps the version files, builds, lints, packages the theme without the files listed in `.distignore`, runs Theme Check on the package, then commits, tags, pushes and creates the GitHub release with `build/air-light.zip` attached.
 
-1. Make sure master is clean and up to date
+The only manual step is uploading `build/air-light.zip` at https://wordpress.org/themes/upload/.
 
-   - `git checkout master && git pull --ff-only`
-   - `git status` must show a clean working tree
-   - All release-bound PRs are merged
-
-2. Bump version in ALL of these files (must match exactly)
-
-   - `style.css` - `Version:` in theme header AND `@version` date
-   - `functions.php` - `AIR_LIGHT_VERSION` constant
-   - `package.json` - `version` field
-   - `package-lock.json` - run `npm install --package-lock-only`
-   - `readme.txt` - `Stable tag:` field
-   - `CHANGELOG.md` - change `[Unreleased]` heading to `X.Y.Z: YYYY-MM-DD`
-
-3. Build production assets
-
-   - `npm run build`
-   - Commit the rebuilt `assets/` output along with the version bump
-
-4. Manual: run Theme Check in WordPress
-
-   - User opens https://airdev.test/wp/wp-admin/themes.php?page=themecheck and runs it against air-light
-   - Wait for the user to confirm it passes before continuing
-
-5. Commit, tag, and push
-
-   - One commit for the release (e.g. `Release X.Y.Z, Ref: DEV-XXX`)
-   - `git tag X.Y.Z` then `git push origin master --tags`
-   - Create a GitHub release from the tag with the CHANGELOG entry as body
-
-6. Manual: upload to WordPress.org theme directory
-
-   - Build a clean zip via `bin/air-pack.sh` (no `.parcel-cache`, no dev files)
-   - User uploads the zip at https://wordpress.org/themes/upload/
-   - Wait for the user to confirm the upload succeeded
-
-7. Post-release
-
-   - Add a new `### [Unreleased]: YYYY-MM-DD` heading at the top of `CHANGELOG.md` for the next cycle
-   - Announce the release in the relevant Slack channel if applicable
+After a release, the next change adds a new `### [Unreleased]: YYYY-MM-DD` heading on top of CHANGELOG.md.
 
 # Linear references
 
