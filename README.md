@@ -393,7 +393,7 @@ Without Claude Code, run the script yourself:
 bin/release.sh patch "Fix something, Ref: DEV-123"
 ```
 
-Upload `build/air-light.zip` at [wordpress.org/themes/upload](https://wordpress.org/themes/upload/). That is the only manual step, the directory has no upload API.
+Upload `build/air-light-<version>.zip` at [wordpress.org/themes/upload](https://wordpress.org/themes/upload/). That is the only manual step, the directory has no upload API.
 
 Update the demo site (replace YOURUSERNAME and YOURSERVER):
 

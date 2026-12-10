@@ -1,6 +1,7 @@
 ### [Unreleased]: 2026-12-10
 
 * Make `bin/release.sh` executable for CI, Ref: DEV-3376
+* Fix hidden files in the wordpress.org package, Ref: DEV-3376
 
 ### 10.3.0: 2026-12-10
 

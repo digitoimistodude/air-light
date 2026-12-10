@@ -1,5 +1,6 @@
 # Files left out of the wordpress.org package, read by bin/release.sh (rsync --exclude-from)
-/.*
+# Hidden files at any depth, the uploader refuses them
+.*
 /bin
 /build
 /parcel

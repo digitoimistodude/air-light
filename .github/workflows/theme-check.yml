@@ -16,8 +16,8 @@ jobs:
       with:
         node-version-file: '.nvmrc'
 
-    - name: Build the package
-      run: bin/release.sh zip
+    - name: Build the package and test the upload checks
+      run: bin/test-package.sh
 
     - name: Start WordPress with Theme Check
       run: |

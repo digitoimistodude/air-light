@@ -89,9 +89,9 @@ Do not auto-release. Always confirm with the user before starting the flow. If `
 
 ### Release flow
 
-Run `/release` (`.claude/skills/release/SKILL.md`). It runs `bin/release.sh`, which bumps the version files, builds, lints, packages the theme without the files listed in `.distignore`, runs Theme Check on the package, then commits, tags, pushes and creates the GitHub release with `build/air-light.zip` attached.
+Run `/release` (`.claude/skills/release/SKILL.md`). It runs `bin/release.sh`, which bumps the version files, builds, lints, packages the theme without the files listed in `.distignore`, runs Theme Check on the package, then commits, tags, pushes and creates the GitHub release with `build/air-light-<version>.zip` attached.
 
-The only manual step is uploading `build/air-light.zip` at https://wordpress.org/themes/upload/.
+The only manual step is uploading `build/air-light-<version>.zip` at https://wordpress.org/themes/upload/.
 
 After a release, the next change adds a new `### [Unreleased]: YYYY-MM-DD` heading on top of CHANGELOG.md.
 

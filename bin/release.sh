@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Release air-light to GitHub and build the wordpress.org zip.
 #
-#   bin/release.sh zip                                  Build build/air-light.zip
-#   bin/release.sh package                              Build build/air-light.zip and run Theme Check
+#   bin/release.sh zip                                  Build and verify build/air-light-<version>.zip
+#   bin/release.sh package                              Same, plus Theme Check and a version higher than wordpress.org
 #   bin/release.sh patch|minor|major "Subject, Ref: X"  Bump, check, package, commit, tag, push, GitHub release
 #                                                       Add --yes to skip the confirmation before publishing
 #
@@ -12,7 +12,6 @@ set -euo pipefail
 THEME_DIR=$(cd "$(dirname "$0")/.." && pwd)
 WP_ROOT=${WP_ROOT:-$(cd "$THEME_DIR/../../.." && pwd)}
 BUILD_DIR="$THEME_DIR/build"
-ZIP="$BUILD_DIR/air-light.zip"
 TODAY=$(date +%Y-%m-%d)
 MODE=${1:-}
 SUBJECT=${2:-}
@@ -92,8 +91,9 @@ build_package() {
   cp .wporg/screenshot.png "$BUILD_DIR/air-light/screenshot.png"
   rm -rf "$BUILD_DIR/tracked"
 
-  (cd "$BUILD_DIR" && zip -qr air-light.zip air-light)
-  echo "$ZIP"
+  ZIP="$BUILD_DIR/air-light-$(current_version).zip"
+  (cd "$BUILD_DIR" && zip -qrX "$(basename "$ZIP")" air-light)
+  bin/verify-package.sh "$ZIP" "$(current_version)" ${1:-}
 }
 
 theme_check() {
@@ -118,7 +118,7 @@ case "$MODE" in
     build_package
     ;;
   package)
-    build_package
+    build_package --wporg
     theme_check
     ;;
   patch|minor|major)
@@ -126,7 +126,7 @@ case "$MODE" in
     version=$(next_version)
     bump_files "$version"
     run_checks
-    build_package
+    build_package --wporg
     theme_check
     git --no-pager diff --stat
     answer=y
