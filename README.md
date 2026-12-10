@@ -385,7 +385,7 @@ With Claude Code, a release is one line:
 claude "/release"
 ```
 
-The `/release` skill tidies `[Unreleased]` in CHANGELOG.md, picks the version and runs `bin/release.sh`, which bumps the version everywhere, builds, lints, packages the theme without dev files, runs Theme Check on the package, then tags, pushes and creates the GitHub release with the zip attached.
+The `/release` skill tidies `[Unreleased]` in CHANGELOG.md, picks the version and runs `bin/release.sh`, which bumps the version everywhere, builds, lints, packages the theme without dev files, checks the zip against the wordpress.org upload rules, runs Theme Check on the package, then tags, pushes and creates the GitHub release with the zip attached.
 
 Without Claude Code, run the script yourself:
 
