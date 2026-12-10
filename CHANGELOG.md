@@ -1,3 +1,7 @@
+### [Unreleased]: 2026-12-10
+
+* Make `bin/release.sh` executable for CI, Ref: DEV-3376
+
 ### 10.3.0: 2026-12-10
 
 * Replace move and pack scripts with `bin/release.sh`, Ref: DEV-3375
