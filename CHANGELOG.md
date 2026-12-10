@@ -1,4 +1,4 @@
-### [Unreleased]: 2026-12-10
+### 10.3.0: 2026-12-10
 
 * Replace move and pack scripts with `bin/release.sh`, Ref: DEV-3375
 * Run Theme Check on the package in CI, Ref: DEV-3376
