@@ -379,22 +379,27 @@ This release cycle will release a new version to:
 - [WordPress.org](https://wordpress.org/themes/air-light/)
 - [Demo site](https://dudetest.xyz/air/)
 
-Whenever you have updates that are worthwhile, commit them with clear commit messages and then do versioning. Every meaningful commit or bunch of commits that form a feature together make the version go up semantically 0.0.1.
-
-Use bash alias (replace YOURUSERNAME with your own):
+With Claude Code, a release is one line:
 
 ``` bash
-alias release_new_air_version='git push && git push --tags && rsync -av -e ssh --exclude={"/node_modules/*","/bin/*","/assets/src/*"} /var/www/airdev/content/themes/air-light/* YOURUSERNAME@YOURSERVER:/var/www/airwptheme.com/public_html/demo/content/themes/air-light/ && /var/www/airdev/content/themes/air-light/bin && sh air-move-out.sh && sh air-pack.sh'
+claude "/release"
 ```
 
-The release cycle:
+The `/release` skill tidies `[Unreleased]` in CHANGELOG.md, picks the version and runs `bin/release.sh`, which bumps the version everywhere, builds, lints, packages the theme without dev files, runs Theme Check on the package, then tags, pushes and creates the GitHub release with the zip attached.
 
-1. Commit your changes or merge a pull request
-2. Search and replace version in style.css, functions.php, package.json, readme.txt, CHANGELOG.md. Remember update Tested up WordPress version as well.
-3. Add a tag with `git tag -a x.x.x` commands, add the same description than in CHANGELOG.md
-4. Run `release_new_air_version` (this will move dotfiles etc. out, take care of packing and will give the URL for uploading to WordPress.org)
-5. Follow script instructions (do a theme check and upload the theme)
-6. Run `sh air-move-in.sh`. This will move dev-version back and restore the git functionality.
+Without Claude Code, run the script yourself:
+
+``` bash
+bin/release.sh patch "Fix something, Ref: DEV-123"
+```
+
+Upload `build/air-light.zip` at [wordpress.org/themes/upload](https://wordpress.org/themes/upload/). That is the only manual step, the directory has no upload API.
+
+Update the demo site (replace YOURUSERNAME and YOURSERVER):
+
+``` bash
+rsync -av -e ssh --exclude={"/node_modules/*","/bin/*","/assets/src/*"} ./* YOURUSERNAME@YOURSERVER:/var/www/airwptheme.com/public_html/demo/content/themes/air-light/
+```
 
 That's it, you released a new version!
 

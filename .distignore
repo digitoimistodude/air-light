@@ -1,0 +1,20 @@
+# Files left out of the wordpress.org package, read by bin/release.sh (rsync --exclude-from)
+/.*
+/bin
+/build
+/parcel
+/node_modules
+/vendor
+/composer.json
+/composer.lock
+/package.json
+/package-lock.json
+/parcel.config.js
+/phpcs.xml
+/front-page.php
+/README.md
+/CLAUDE.md
+
+# Plugin territory, rejected by Theme Check
+/inc/includes/taxonomy.php
+/inc/includes/post-type.php

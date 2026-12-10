@@ -1,5 +1,8 @@
 ### [Unreleased]: 2026-12-10
 
+* Replace move and pack scripts with `bin/release.sh`, Ref: DEV-3375
+* Hide every embed variation to pass Theme Check
+* Update dependencies from 22 Dependabot PRs, Ref: DEV-3374
 * Fix empty Finnish search heading and submenu aria-label
 * Replace the newtheme README boilerplate with a template that stays true, Ref: DEV-1750
 * Add `bin/readme.sh` to rewrite a project README from its code with Claude Code, Ref: DEV-1750
