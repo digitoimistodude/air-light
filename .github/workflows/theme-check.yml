@@ -1,0 +1,28 @@
+name: Theme Check
+
+on: [push, pull_request]
+
+jobs:
+  theme-check:
+    name: Theme Check on the wordpress.org package
+    runs-on: ubuntu-24.04
+
+    steps:
+    - name: Checkout the repository
+      uses: actions/checkout@v4
+
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version-file: '.nvmrc'
+
+    - name: Build the package
+      run: bin/release.sh zip
+
+    - name: Start WordPress with Theme Check
+      run: |
+        echo '{ "core": null, "plugins": [ "https://downloads.wordpress.org/plugin/theme-check.zip" ], "themes": [ "./build/air-light" ] }' > .wp-env.json
+        npx -y @wordpress/env start
+
+    - name: Run Theme Check
+      run: npx -y @wordpress/env run cli wp theme-check run air-light

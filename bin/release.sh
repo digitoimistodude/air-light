@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Release air-light to GitHub and build the wordpress.org zip.
 #
+#   bin/release.sh zip                                  Build build/air-light.zip
 #   bin/release.sh package                              Build build/air-light.zip and run Theme Check
 #   bin/release.sh patch|minor|major "Subject, Ref: X"  Bump, check, package, commit, tag, push, GitHub release
 #
@@ -111,6 +112,9 @@ publish() {
 }
 
 case "$MODE" in
+  zip)
+    build_package
+    ;;
   package)
     build_package
     theme_check
@@ -129,7 +133,7 @@ case "$MODE" in
     printf '\nUpload %s at https://wordpress.org/themes/upload/\n' "$ZIP"
     ;;
   *)
-    sed -n '2,7p' "$0"
+    sed -n '2,8p' "$0"
     exit 1
     ;;
 esac
