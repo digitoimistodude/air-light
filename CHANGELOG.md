@@ -1,5 +1,6 @@
 ### [Unreleased]: 2026-12-10
 
+* Fix websocket-driver vulnerability, GHSA-v36f-rjg3-3v46
 * Make `bin/release.sh` executable for CI, Ref: DEV-3376
 * Fix hidden files in the wordpress.org package, Ref: DEV-3376
 
