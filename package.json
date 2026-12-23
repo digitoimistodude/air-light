@@ -28,7 +28,7 @@
     "globals": "^17.0.0",
     "hint": "^7.1.13",
     "husky": "^9.1.7",
-    "npm-check-updates": "^18.0.3",
+    "npm-check-updates": "^23.1.0",
     "npm-run-all": "^4.1.5",
     "parcel": "^2.15.4",
     "postcss": "^8.5.25",
