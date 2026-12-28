@@ -51,7 +51,7 @@
   },
   "dependencies": {
     "core-js": "^3.45.1",
-    "vnu-jar": "^24.10.17"
+    "vnu-jar": "^26.12.22"
   },
   "overrides": {
     "websocket-driver": "^0.8.0"
